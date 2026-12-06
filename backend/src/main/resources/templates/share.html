@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${playlist.name} + ' · MuzikApp'">Çalma listesi</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<header class="top">
+    <strong>MuzikApp</strong>
+    <a th:href="@{/app/}">Uygulamayı aç →</a>
+</header>
+<main class="wrap">
+    <section class="card">
+        <p class="muted small">Paylaşılan çalma listesi</p>
+        <h1 th:text="${playlist.name}">Liste adı</h1>
+        <p th:if="${playlist.description}" th:text="${playlist.description}"></p>
+        <p class="muted small">
+            <span th:text="${playlist.ownerUsername}">kullanıcı</span> tarafından ·
+            <span th:text="${playlist.trackCount}">0</span> şarkı ·
+            <span th:text="${playlist.likeCount}">0</span> beğeni ·
+            <span th:text="${#temporals.format(playlist.createdAt, 'dd.MM.yyyy')}"></span>
+        </p>
+
+        <p class="muted" th:if="${#lists.isEmpty(playlist.tracks)}">Bu listede henüz şarkı yok.</p>
+        <ul class="tracks">
+            <li th:each="t : ${playlist.tracks}">
+                <span class="muted" th:text="${t.position}">1</span>
+                <img th:if="${t.coverUrl}" th:src="${t.coverUrl}" alt="">
+                <div class="info">
+                    <div th:text="${t.title}">Şarkı</div>
+                    <div class="muted small">
+                        <span th:text="${t.artistName}">Sanatçı</span>
+                        <span th:if="${t.albumTitle}" th:text="' · ' + ${t.albumTitle}"></span>
+                    </div>
+                </div>
+                <span class="muted small"
+                      th:if="${t.durationSec}"
+                      th:text="${t.durationSec / 60} + ':' + ${#numbers.formatInteger(t.durationSec % 60, 2)}">3:00</span>
+                <a th:href="'https://www.deezer.com/track/' + ${t.deezerId}" target="_blank" rel="noopener"
+                   class="small">Deezer'da dinle</a>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

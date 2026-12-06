@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yönetici Paneli · MuzikApp</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<header class="top">
+    <strong>MuzikApp · Yönetici Paneli</strong>
+    <div class="inline">
+        <!-- sec:authentication: Spring Security'den oturumdaki kullanıcı adı -->
+        <span class="muted small">Giriş: <b sec:authentication="name">admin</b></span>
+        <a th:href="@{/app/}" class="small">Uygulama</a>
+        <form th:action="@{/logout}" method="post" class="inline">
+            <button class="small ghost" type="submit">Çıkış</button>
+        </form>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="alert ok" th:if="${message}" th:text="${message}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+    <!-- İstatistik kartları: th:each ile Map üzerinde döngü -->
+    <section class="stats">
+        <div class="card stat" th:each="s : ${stats}">
+            <div class="num" th:text="${s.value}">0</div>
+            <div class="muted small" th:text="${s.key}">Etiket</div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Kullanıcılar</h2>
+        <table>
+            <thead>
+            <tr><th>#</th><th>Kullanıcı adı</th><th>E-posta</th><th>Kayıt</th><th>Liste</th><th>Rol</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}"></td>
+                <td>
+                    <span th:text="${u.username}"></span>
+                    <span class="badge admin" th:if="${u.role == 'ADMIN'}">ADMIN</span>
+                </td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.createdAt}"></td>
+                <td th:text="${u.playlistCount}"></td>
+                <td>
+                    <form th:if="${u.id != meId}" th:action="@{/admin/users/{id}/role(id=${u.id})}"
+                          method="post" class="inline">
+                        <select name="role">
+                            <option value="USER" th:selected="${u.role == 'USER'}">USER</option>
+                            <option value="ADMIN" th:selected="${u.role == 'ADMIN'}">ADMIN</option>
+                        </select>
+                        <button class="small ghost" type="submit">Kaydet</button>
+                    </form>
+                    <span th:if="${u.id == meId}" class="muted small">(siz)</span>
+                </td>
+                <td>
+                    <form th:if="${u.id != meId}" th:action="@{/admin/users/{id}/delete(id=${u.id})}"
+                          method="post" onsubmit="return confirm('Kullanıcı ve tüm verileri silinsin mi?')">
+                        <button class="small danger" type="submit">Sil</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card" style="margin-top:1.5rem">
+        <h2>Çalma listeleri (moderasyon)</h2>
+        <p class="muted small" th:if="${#lists.isEmpty(playlists)}">Henüz çalma listesi yok.</p>
+        <table th:unless="${#lists.isEmpty(playlists)}">
+            <thead>
+            <tr><th>#</th><th>Ad</th><th>Sahibi</th><th>Görünürlük</th><th>Şarkı</th><th>Beğeni</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${playlists}">
+                <td th:text="${p.id}"></td>
+                <td>
+                    <a th:if="${p.publicList}" th:href="@{/share/playlists/{id}(id=${p.id})}" th:text="${p.name}"></a>
+                    <span th:unless="${p.publicList}" th:text="${p.name}"></span>
+                </td>
+                <td th:text="${p.owner}"></td>
+                <td th:text="${p.publicList} ? 'Herkese açık' : 'Gizli'"></td>
+                <td th:text="${p.trackCount}"></td>
+                <td th:text="${p.likeCount}"></td>
+                <td>
+                    <form th:action="@{/admin/playlists/{id}/delete(id=${p.id})}" method="post"
+                          onsubmit="return confirm('Liste kaldırılsın mı?')">
+                        <button class="small danger" type="submit">Kaldır</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
