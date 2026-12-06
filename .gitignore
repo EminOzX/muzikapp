@@ -1,0 +1,21 @@
+# Java / Maven
+backend/target/
+*.class
+*.log
+
+# React build çıktısı backend'e kopyalanır, depoda tutulmaz
+backend/src/main/resources/static/app/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Ortam değişkenleri / gizli bilgiler
+.env
+*.env
+application-local.properties
