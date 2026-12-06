@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yönetici Girişi · MuzikApp</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="center">
+<main class="card narrow">
+    <h1>MuzikApp Yönetim</h1>
+    <p class="muted">Yönetici paneline erişmek için giriş yapın.</p>
+
+    <!-- Spring Security hata/çıkış parametrelerini Thymeleaf ile kontrol ediyoruz -->
+    <div class="alert error" th:if="${param.error}">Kullanıcı adı veya şifre hatalı.</div>
+    <div class="alert ok" th:if="${param.logout}">Çıkış yapıldı.</div>
+
+    <!-- th:action kullanıldığı için CSRF token'ı gizli alan olarak otomatik eklenir -->
+    <form th:action="@{/login}" method="post">
+        <label>Kullanıcı adı <input type="text" name="username" required autofocus></label>
+        <label>Şifre <input type="password" name="password" required></label>
+        <button type="submit">Giriş yap</button>
+    </form>
+    <p class="muted small"><a th:href="@{/}">← Uygulamaya dön</a></p>
+</main>
+</body>
+</html>
