@@ -3,6 +3,7 @@ package com.muzikapp.repository;
 import com.muzikapp.entity.Playlist;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -21,4 +22,14 @@ public interface PlaylistRepository extends JpaRepository<Playlist, Long> {
             ORDER BY SIZE(p.likes) DESC, p.createdAt DESC
             """)
     List<Playlist> findPopularPublic();
+
+    /** Verilen sanatçılardan şarkı içeren, başka kullanıcılara ait herkese açık listeler. */
+    @Query("""
+            SELECT DISTINCT p FROM Playlist p JOIN p.items i
+            WHERE p.publicList = true
+              AND p.owner.id <> :userId
+              AND i.track.deezerArtistId IN :artistIds
+            """)
+    List<Playlist> findPublicContainingArtists(@Param("artistIds") List<Long> artistIds,
+                                               @Param("userId") Long userId);
 }
