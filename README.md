@@ -6,6 +6,9 @@ Kullanıcılar şarkı ve sanatçı arar, çalma listeleri oluşturur, listeleri
 sanatçıları takip eder ve takip ettikleri sanatçılara göre önerilen listeleri görür.
 Şarkı, albüm, sanatçı ve 30 saniyelik önizleme verileri **Deezer API**'sinden alınır.
 
+**Canlı (yayında):** https://eminmuzikapp.duckdns.org
+AWS EC2 (Ubuntu) üzerinde Docker ile yayınlanmıştır; HTTPS, Caddy ters proxy tarafından sağlanır.
+
 ## Gereksinim karşılama tablosu
 
 | Gereksinim | Nerede |
