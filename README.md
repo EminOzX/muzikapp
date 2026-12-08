@@ -288,7 +288,7 @@ sudo systemctl enable --now nginx
 
 Uygulama artık `http://<EC2-genel-IP>` adresinde erişilebilir. Elastic IP atarsanız adres sabit kalır.
 
-## Sözlü sınav için kısa notlar
+## Mimari notları ve sık sorulan teknik sorular
 
 - **Bean nedir?** Spring'in oluşturup yönettiği nesne. `@Service`, `@RestController`, `@Component`
   sınıfları ve `SecurityConfig`'teki `@Bean` metotlarının dönüş değerleri bean'dir. Bağımlılıklar
